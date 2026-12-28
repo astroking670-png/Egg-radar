@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EGG RADAR</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d18;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{text-align:center;color:#65ffad}
+h1{font-size:30px}
+.card{
+ background:#131e30;padding:18px;
+ border:1px solid #263b52;
+ border-radius:16px;margin:15px 0;
+}
+.radar{
+ width:230px;height:230px;border-radius:50%;
+ border:2px solid #37f59b;margin:20px auto;
+ background:repeating-radial-gradient(
+ circle,transparent 0 35px,#28684d 36px 37px);
+ position:relative;overflow:hidden;
+}
+.radar:before{
+ content:"";position:absolute;inset:0;
+ background:conic-gradient(from 0deg,
+ transparent 75%,#36ff9955);
+ animation:spin 3s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.center{text-align:center}
+button{
+ background:#19bd76;color:white;border:0;
+ padding:14px;border-radius:10px;
+ font-size:16px;width:100%;
+}
+.status{color:#66ffad}
+.small{color:#9aabc2;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>🥚 EGG RADAR</h1>
+<p>STEAL AN EGG TRACKER</p>
+</header>
+
+<div class="card center">
+<h2>📡 RADAR SCANNER</h2>
+<div class="radar"></div>
+<p class="status" id="status">RADAR READY</p>
+<button onclick="scan()">START SCAN</button>
+</div>
+
+<div class="card">
+<h3>🥚 RARE EGGS</h3>
+<p>Waiting for verified game data...</p>
+</div>
+
+<div class="card">
+<h3>🌐 SERVERS</h3>
+<p>Live server data unavailable</p>
+</div>
+
+<div class="card">
+<h3>🏆 LEADERBOARD</h3>
+<p>Leaderboard data unavailable</p>
+</div>
+
+<p class="small center">
+Radar interface demo. Not connected to live Roblox data.
+</p>
+
+<script>
+function scan(){
+ document.getElementById("status").textContent=
+ "SCANNING DEMO...";
+ setTimeout(()=>{
+ document.getElementById("status").textContent=
+ "WAITING FOR GAME DATA";
+ },3000);
+}
+</script>
+</body>
+</html>
